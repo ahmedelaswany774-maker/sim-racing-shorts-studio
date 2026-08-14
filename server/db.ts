@@ -1,6 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
+  aiGenerations,
   hookTemplates,
   InsertUser,
   users,
@@ -89,4 +90,10 @@ export async function listHooks(userId: number) {
   const db = await getDb();
   if (!db) return [];
   return db.select().from(hookTemplates).where(eq(hookTemplates.userId, userId)).orderBy(desc(hookTemplates.createdAt));
+}
+
+export async function listAiGenerations(userId: number, videoId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(aiGenerations).where(and(eq(aiGenerations.userId, userId), eq(aiGenerations.videoId, videoId))).orderBy(desc(aiGenerations.createdAt));
 }

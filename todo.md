@@ -27,3 +27,12 @@
 
 - [x] Strengthen videos.update success test to assert updated values reach the database mock
 - [x] Strengthen videos.remove success test to assert both performance and video delete paths run
+
+- [x] Add AI generation for English Hooks and video scripts
+- [x] Persist generated AI outputs per video with type, content, and timestamps
+- [x] Add generate, save, regenerate, and apply-to-video UI flows
+- [x] Add tests for AI output validation, persistence, and apply-to-video behavior
+
+- [x] Add an explicit Regenerate action for saved AI drafts
+- [x] Strengthen AI persistence test to assert saved videoId, type, content, and model fields
+- [x] Add AI failure tests for empty and malformed model output

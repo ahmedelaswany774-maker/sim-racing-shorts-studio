@@ -50,6 +50,17 @@ export const videoViews = mysqlTable(
   }),
 );
 
+export const aiGenerations = mysqlTable("aiGenerations", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  videoId: int("videoId").notNull(),
+  type: mysqlEnum("type", ["hook", "script"]).notNull(),
+  content: text("content").notNull(),
+  prompt: text("prompt"),
+  model: varchar("model", { length: 120 }).default("gpt-5-mini").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
 export const hookTemplates = mysqlTable("hookTemplates", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull(),
@@ -65,3 +76,4 @@ export type Video = typeof videos.$inferSelect;
 export type InsertVideo = typeof videos.$inferInsert;
 export type VideoView = typeof videoViews.$inferSelect;
 export type HookTemplate = typeof hookTemplates.$inferSelect;
+export type AiGeneration = typeof aiGenerations.$inferSelect;
