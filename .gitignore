@@ -1,5 +1,6 @@
 # Dependencies
 **/node_modules
+automation/reports/*.md
 .pnpm-store/
 
 # Build outputs

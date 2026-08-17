@@ -1,0 +1,64 @@
+name: Content Calendar Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  schedule-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate workflow syntax
+        run: npx --yes prettier@3 --check .github/workflows/content-calendar.yml
+
+      - name: Check due content
+        id: due-check
+        run: |
+          node automation/run-schedule.mjs | tee schedule-output.md
+          if grep -q "## Items requiring approval" automation/reports/latest.md; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish report to workflow summary
+        if: always()
+        run: cat automation/reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Notify GitHub when approval is needed
+        if: steps.due-check.outputs.due == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('automation/reports/latest.md', 'utf8');
+            const title = `Content calendar approval — ${new Date().toISOString().slice(0, 10)}`;
+            const { owner, repo } = context.repo;
+            const { data: issues } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: 'content-calendar', per_page: 50 });
+            const existing = issues.find(issue => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `Schedule check refreshed.\n\n${body}` });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body, labels: ['content-calendar'] });
+            }
+
+      - name: Upload schedule report
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-calendar-report
+          path: automation/reports/latest.md
+          retention-days: 14

@@ -36,3 +36,15 @@
 - [x] Add an explicit Regenerate action for saved AI drafts
 - [x] Strengthen AI persistence test to assert saved videoId, type, content, and model fields
 - [x] Add AI failure tests for empty and malformed model output
+
+- [x] Add a US-focused weekly publishing schedule with explicit timezone and per-platform slots
+- [x] Add a schedule automation workflow in GitHub that prepares due content and sends notifications without auto-publishing
+- [x] Add schedule configuration and approval guardrails so publishing remains manual until explicitly enabled
+- [x] Add tests for timezone conversion, due-item selection, and no-auto-publish behavior
+
+- [x] Add deterministic time override and automated tests for due-slot selection
+- [x] Add GitHub workflow lint and no-auto-publish assertions
+
+- [x] Add an explicit notification channel for due-content reports
+- [x] Add workflow syntax validation in CI
+- [x] Add a CI assertion that the workflow remains approval-only and cannot trigger any publish action automatically

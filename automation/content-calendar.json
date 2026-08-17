@@ -1,0 +1,38 @@
+{
+  "timezone": "America/New_York",
+  "displayTimezone": "Africa/Cairo",
+  "lookAheadDays": 7,
+  "publishMode": "approval_required",
+  "slots": [
+    {
+      "id": "late-braking-miracle",
+      "videoId": 1,
+      "variant": "Late Braking Miracle",
+      "platforms": ["YouTube"],
+      "weekday": 4,
+      "timeEt": "20:00",
+      "title": "Sim Racing Save: I Saved the Last Corner With No Grip",
+      "status": "planned"
+    },
+    {
+      "id": "oversteer-to-overtake",
+      "videoId": 1,
+      "variant": "Oversteer to Overtake",
+      "platforms": ["YouTube", "TikTok"],
+      "weekday": 5,
+      "timeEt": "18:00",
+      "title": "Sim Racing Overtake: Oversteer Turned Into a Clean Pass",
+      "status": "planned"
+    },
+    {
+      "id": "gravel-to-glory",
+      "videoId": 1,
+      "variant": "Gravel-to-Glory Escape",
+      "platforms": ["TikTok"],
+      "weekday": 0,
+      "timeEt": "13:00",
+      "title": "Sim Racing Crash Save: No Grip, Gravel, Still Alive",
+      "status": "planned"
+    }
+  ]
+}
